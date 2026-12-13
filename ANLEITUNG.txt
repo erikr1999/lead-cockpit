@@ -1,0 +1,508 @@
+LEAD-UPDATE FÜR DAS PKV-CRM – Anleitung
+========================================
+
+Was ist das?
+Eine Chrome-Erweiterung, die aus deinem PKV-CRM (pkv-crm.foxwebpages.com)
+ein übersichtliches Tagesupdate macht. Ein Klick auf das Symbol oben in
+Chrome öffnet den Bericht.
+
+
+WAS KANN ES ALLES?
+------------------
+1. TAGESBERICHT
+   • Kennzahlen auf einen Blick: offene Leads, Termine, Mandate, Anrufe.
+   • „Heute zuerst anrufen“: die wichtigsten Leads mit Begründung,
+     sortiert nach Lead-Score (0–100). Der Score bewertet Status, Beitrag,
+     letzte Aktivität und Anrufversuche.
+   • Seit gestern: neue Anrufe, Statuswechsel, neue Termine und Mandate.
+   • Termine und Wiedervorlagen, überfällige rot markiert.
+   • Aufräumen: z. B. Leads mit Status „Termin“, aber ohne Datum.
+
+2. ALLE LEADS
+   • Schnellauswahl: Wenigste Anrufe, Meiste Anrufe, Höchster Score,
+     Lange nicht kontaktiert, Höchster Beitrag.
+   • Filter: Suche, Gesellschaft (Allianz, Generali, AXA …), Status,
+     Beitrag, „nie erreicht“, nur offene Leads.
+   • Jede Spalte per Klick sortierbar. Die Filter bleiben gespeichert.
+   • Klick auf einen Namen öffnet den Lead direkt im CRM in einem neuen Tab
+     (funktioniert überall im Bericht).
+   • „Auswahl als CSV“: genau die gefilterte Liste für Excel speichern.
+
+3. E-MAIL-ENTWÜRFE
+   • Zu jedem Lead ein passender Text je nach Status (z. B. nicht erreicht,
+     Angebot liegt vor, Mandat offen, Termin verpasst).
+   • Mit deiner Signatur. Text kopieren oder direkt im Mailprogramm öffnen.
+   • Interne CRM-Kommentare kommen nie in die E-Mail.
+
+4. ZIELE & AUSWERTUNG
+   • Eigene Ziele (Anrufe pro Tag, Termine und Mandate pro Woche) mit
+     Fortschrittsbalken.
+   • Wochenquote als Diagramm mit Ziellinie.
+   • Welche Leadliste am besten läuft (Termine, Mandate, Abschlüsse).
+   • Verteilung aller Leads nach Status.
+
+5. BACKUP ALS CSV (nur wenn du klickst)
+   • Schnell-Backup: alle Leads mit Status, Kontaktdaten, Gesellschaft,
+     Beitrag, Anrufen, Terminen, Liste und Team. Sofort fertig.
+   • Komplett-Backup: zusätzlich alle Kundendaten (Geburtsdatum, Adresse,
+     Tarif, Notizen …) und der komplette Aktivitätsverlauf.
+     Dauert etwa 10 Minuten. Der CRM-Tab kommt dafür nach vorne und ist
+     solange gesperrt. Danach springt Chrome zurück zum Bericht.
+   • Speicherort: unter ⚙️ Einstellungen → „Ordner wählen“ einen eigenen
+     Ordner festlegen (z. B. Dokumente/Lead-Backups). Ohne Auswahl landen
+     die Dateien im Download-Ordner. Chrome fragt beim ersten Backup nach
+     einem Neustart einmal kurz, ob es in den Ordner speichern darf.
+
+6. NEU IN VERSION 1.3
+   • Schnellsuche oben (Strg+K): Name, Nummer oder E-Mail eintippen.
+   • ⚡ Ein-Klick-Aktionen: „Nicht erreicht“ (Anrufversuch +1 und Notiz
+     „n.e“), Anrufversuch, Wiedervorlage morgen, Status setzen, Notiz.
+     Wird direkt im CRM eingetragen (kurz im Hintergrund-Tab).
+   • 📋 Gesprächsleitfaden pro Lead: Ziel, Fakten, Verlauf, Einstieg,
+     typische Einwände.
+   • Erinnerungen: Zahl der heute fälligen Termine/Wiedervorlagen am
+     Symbol und eine Chrome-Benachrichtigung 15 Min. vorher.
+   • Tagesbericht öffnet sich jeden Morgen um 8 Uhr von selbst (wenn
+     Chrome läuft; sonst beim nächsten Start bis 18 Uhr).
+   • Liegengebliebene Leads, Geburtstage & Jahrestage mit Glückwunsch-
+     text, Empfehlungs-Erinnerung nach Abschluss.
+   • Reiter „Kunden & Chancen“: Abschluss-Prognose, Bestandskunden-Check,
+     Dubletten.
+   • „Ziele & Auswertung“: beste Anrufzeit,
+     Monatsrückblick als PDF.
+   • Geburtstage, beste Anrufzeit, Bestandskunden-Check und Notizen im
+     Leitfaden brauchen einmal ein Komplett-Backup (danach automatisch).
+   • Uhrzeit, Erinnerung und „liegengeblieben ab X Tagen“ stellst du
+     unter ⚙️ Einstellungen ein.
+
+7. NEU IN VERSION 1.4
+   • 📞 Anruf-Modus („Heute zuerst“ → „Anruf-Modus starten“): Lead für
+     Lead, mit Ergebnis-Knöpfen (nicht erreicht, erreicht, Termin,
+     Rückruf morgen, kein Interesse). Wird direkt im CRM eingetragen.
+   • 🎤 Diktat: Notiz einsprechen (Chrome fragt einmal nach dem Mikrofon).
+     Die Spracherkennung läuft über Google.
+   • 💬 WhatsApp-Vorlage je Status (nur bei Handynummern).
+   • ✏️ Eigene Vorlagen: ⚙️ Einstellungen → „Vorlagen bearbeiten“.
+     E-Mail- und WhatsApp-Texte sowie Einwände. Mit Export/Import
+     ans Team weitergeben.
+   • ✉️ „Heute E-Mail schicken“: wer 3× nicht erreicht wurde.
+   • 📋 Leitfaden öffnet sich 10 Min. vor jedem Termin von selbst.
+   • 🌙 Tagesabschluss ab 17 Uhr (Hinweis um 18 Uhr) mit Serien-Zähler.
+   • Lernende Abschluss-Prognose.
+   • Schneller Start: zeigt sofort den letzten Stand.
+   • 🌓 Hell/Dunkel/Automatisch oben umschaltbar.
+   • Tages-Backup: bei jedem Öffnen automatisch (letzte 7 Tage), unter
+     „Backup (CSV)“ herunterladbar, oder direkt im Backup-Ordner.
+   • 📅 Google Kalender: Knopf bei jedem Termin. Für die automatische
+     Übertragung einmal GOOGLE-KALENDER.txt durchgehen.
+
+   WICHTIG BEIM UPDATE AUF 1.4: Die Erweiterung hat jetzt eine feste
+   Kennung (nötig für Google). Deshalb einmal Name, Ziele und
+   Backup-Ordner neu eintragen; der Tagesvergleich startet neu.
+
+   NEU IN 1.4.1 (Prüfung & Feinschliff)
+   • Fragt das CRM bei einem Status (z. B. „Termin vereinbart“) nach
+     weiteren Angaben, bleibt der CRM-Tab offen und vorne, damit du das
+     Datum direkt eintragen kannst.
+   • Zahl am Symbol zählt überfällige Wiedervorlagen nur noch der
+     letzten 30 Tage.
+   • Termin-Leitfaden und Tagesabschluss laden den offenen Bericht nicht
+     mehr neu (ein laufender Anruf-Modus bleibt erhalten).
+   • Uhrzeiten (8-Uhr-Bericht, Tagesabschluss) bleiben auch nach der
+     Zeitumstellung richtig.
+
+   NEU IN 1.5
+   Anrufen
+   • Anruf-Modus mit Tasten: 1 nicht erreicht, 2 erreicht, 3 Termin,
+     4 Rückruf morgen, 5 kein Interesse, → überspringen, ← zurück,
+     N Notiz, D diktieren, W WhatsApp, T Timer, Z Status rückgängig.
+   • Die Anrufliste ordnet sich nach der Uhrzeit: Wer laut Verlauf
+     oder Notiz („Rückruf nach 17 Uhr“) jetzt gut erreichbar ist,
+     kommt nach vorn.
+   • Gesprächs-Timer: startet beim Klick auf die Nummer, die Dauer
+     landet nur in deinen eigenen Notizen hier, NICHT im CRM.
+   • Notiz-Bausteine per Klick (in den Einstellungen änderbar).
+   • Rückgängig: nur der STATUS lässt sich zurücksetzen (3 Minuten
+     lang). Anrufversuche und Notizen kann das CRM nicht löschen.
+   • Nachfass-Plan: nach „nicht erreicht“ wieder anrufen nach 2, 5,
+     10 Tagen. Pausen-Regel: nach 6 Fehlversuchen 14 Tage Pause,
+     dafür eine Mail. Beides in den Einstellungen änderbar.
+   Planen
+   • Tagesplan: Anrufblöcke rund um deine Termine, an den Uhrzeiten
+     mit der besten Erreichbarkeit. Mit 📅 in Google Kalender.
+   • Montags oben die Wochenplanung (sonst über „Ziele“ → Wochenplan).
+   • Angebote nachhaken: nach 3 Tagen „Warte auf Angebot“ bzw.
+     2 Tagen „Angebot erhalten“.
+   Verkaufen
+   • Kunden & Chancen → Beitragserhöhungs-Aktion 2027: Gesellschaft
+     wählen, fertige Mail je Lead mit dem, was über die Erhöhung der
+     Gesellschaft bekannt ist, Mehrkosten-Rechnung und Tarif-
+     optimierung nach § 204 VVG. Werte änderbar, sobald die Schreiben
+     da sind. Stand der Zahlen: 5.12.2026.
+   • Rückhol-Liste: frühere Absagen nach 6 Monaten wieder ansprechen.
+   • Wert pro Lead (Spalte „Wert“ in „Alle Leads“) und Provisions-
+     Übersicht je Monat unter „Ziele“.
+   • Im Leitfaden (📋): Ersparnis-Rechner, Abschluss-Checkliste,
+     eigene Notizen und der ganze Verlauf als Zeitstrahl.
+   Im Hintergrund
+   • Stiller Wächter: Ist das CRM in einem Tab offen (und du arbeitest
+     gerade nicht darin), prüft die Erweiterung alle 30 Minuten und
+     meldet z. B., wenn jemand die Vollmacht ansieht.
+   • Ruhe-Modus: am Wochenende und nach Feierabend keine Hinweise
+     (an eigene Termine wird trotzdem erinnert).
+   • Freitags Erinnerung ans Komplett-Backup, wenn es älter als eine
+     Woche ist.
+   • PIN-Sperre (Einstellungen): sperrt den Bericht beim Öffnen und
+     nach 15 Minuten ohne Nutzung. PIN vergessen = Daten in diesem
+     Chrome löschen, das CRM bleibt unverändert.
+
+   NEU IN 1.5.3
+   • Notizen live aus dem CRM: Im Anruf-Modus, bei ⚡ und im Leitfaden
+     📋 werden die Notizen des Leads mit Datum, Uhrzeit und Verfasser
+     geladen (ein paar Sekunden, im Hintergrund). Darunter direkt eine
+     neue Notiz ins CRM schreiben („💾 Notiz jetzt ins CRM“).
+
+   NEU IN 1.6 – mehr direkt aus dem CRM (immer nur für die Person,
+   die im CRM angemeldet ist)
+   • Wiedervorlagen aus dem CRM: eigene Karte im Tagesbericht mit allen
+     offenen Wiedervorlagen samt Grund und Dauer, überfällige zuerst.
+     „✓ Erledigt“ (zweimal klicken) hakt sie direkt im CRM ab.
+   • Buchungslinks: Deine Links aus dem CRM-Kalender (Erstgespräch,
+     Info Gespräch, Beratungsgespräch …) werden automatisch gelesen.
+     „🔗 Buchungslink“ im Leitfaden und Anruf-Modus: kopieren oder per
+     WhatsApp schicken. In jeder Mail der Beitragserhöhungs-Aktion 2027
+     und in der Rückhol-Mail steht dein Link, damit sich der Kunde sofort
+     selbst einträgt. Welcher Link: ⚙️ Einstellungen → Buchungslinks.
+     In eigenen Vorlagen: {buchungslink} oder z. B. {buchungslink:Beratung}.
+   • Deine Zahlen aus dem CRM (Ziele & Auswertung): Geldeingang,
+     Mandat-Quote, Erstgespräch → Mandat, Beratung → Zahlung, Anrufe,
+     Mandate, Termine – für Monat, 7 Tage oder gesamt, mit Vergleich
+     zur Vorwoche.
+   • Hot Leads: im CRM als heiß markierte Leads tragen ein 🔥, stehen in
+     „Heute zuerst“ und im Anruf-Modus vorn und haben eine eigene Karte.
+     In „Alle Leads“: Häkchen „Nur Hot Leads“.
+   • Automatisierungen: Im Leitfaden siehst du, welche CRM-Kampagnen
+     beim Lead schon gelaufen sind, und kannst die manuelle Kampagne
+     („Kunde nicht erreicht“) starten – auch über ⚡. Es kommt immer eine
+     Rückfrage, weil das CRM dann selbst E-Mails an den Kunden schickt.
+   • „Als alten Lead markieren“ per Klick (⚡, Leitfaden und Karte
+     „Reif für Alte Leads“: falsche Nummer/Reklamation seit 14 Tagen oder
+     10× nicht erreicht und 30 Tage Ruhe). Zweimal klicken zum Bestätigen.
+   • Kundendaten live im Leitfaden: Geburtsdatum mit Alter, Adresse,
+     Tarif, Beitrag, SB, neuer Tarif, Ersparnis, Lead-Info – ohne
+     Komplett-Backup. Geburtstage und Kunden-Check nutzen das jetzt auch.
+   • Lead-ROI pro Liste (Ziele & Auswertung): Kosten, Mandate,
+     Abschlüsse, Einnahmen (Rechnungsbeträge), Gewinn und Kosten pro
+     Abschluss je Leadliste. Steht im CRM kein Lead-Preis, trägst du den
+     Preis pro Lead einmal selbst ein.
+   • Name und Signatur werden beim ersten Start aus dem CRM übernommen.
+
+   NEU IN 1.7 – neues Design und eigene Vorlagen
+   • Neues, ruhigeres Design: größere Schrift, mehr Abstand, runde Karten,
+     dunkler Modus über 🌓. Wer mehr auf einen Blick will: ⚙️ Einstellungen
+     → Darstellung → „Kompakt“.
+   • Tagesbericht in drei Bereichen: „📞 Jetzt anrufen“ (Heute zuerst,
+     Hot Leads, heute wieder anrufen), „🗓️ Heute fällig“ (Termine,
+     Wiedervorlagen, Angebote, Mails) und darunter eingeklappt
+     „📊 Überblick & Aufräumen“.
+   • Jede Lead-Zeile hat nur noch „📞 Anrufen“ und „⋯“. Unter „⋯“ liegen
+     Leitfaden, ⚡ Schnell-Aktion, E-Mail, WhatsApp, Buchungslink und CRM.
+   • Leitfaden mit Reitern: Gespräch · Kundendaten · Notizen & Verlauf ·
+     Abschluss. Der zuletzt benutzte Reiter bleibt offen.
+   • Eigene Vorlagen (⚙️ Einstellungen → ✏️ Vorlagen): „+ Neue Vorlage“,
+     Name, Kategorie, E-Mail oder WhatsApp, Platzhalter per Klick
+     ({anrede}, {name}, {termin}, {buchungslink} …), Vorschau mit einem
+     echten Lead, ⭐ Favorit, Duplizieren, Löschen (mit Rückfrage).
+     Standardvorlagen lassen sich anpassen und zurücksetzen.
+     Exportieren/Importieren, um Vorlagen an Kollegen weiterzugeben.
+   • Im E-Mail-Entwurf oben „Vorlage wählen …“ (Favoriten zuerst) und
+     neben WhatsApp eine Auswahl der WhatsApp-Vorlagen.
+   • Beitragserhöhungs-Aktion 2027 „▶ Der Reihe nach abarbeiten“: Mail
+     öffnet sich, senden, „Weiter →“ – bis alle angeschrieben sind.
+     Wer schon angeschrieben wurde, wird 14 Tage lang übersprungen.
+   • „✅ Bestätigung“: fertige Terminbestätigung mit Datum und Uhrzeit per
+     E-Mail (oder WhatsApp, wenn keine E-Mail da ist) – im Termin-Bereich,
+     im Leitfaden und direkt nach „Termin vereinbart“ im Anruf-Modus.
+   • Hinweis, wenn ein Kunde sich über deinen Buchungslink einen Termin
+     eingetragen oder einen Termin verschoben hat.
+
+   1.7.1
+   • Der Buchungslink steht jetzt sicher in jeder Mail der Aktion 2027:
+     Fehlt er noch, holt die Erweiterung ihn beim Öffnen der Mail kurz aus
+     dem CRM-Kalender. Unter der Mail steht automatisch dein Name aus dem
+     CRM, wenn in den Einstellungen keiner eingetragen ist.
+   • Alle Standardtexte ohne Gedankenstriche, damit sie natürlicher klingen.
+   • Die Versionsnummer steht oben in den ⚙️ Einstellungen.
+
+   1.7.2 (Prüfung mit Spec Kit)
+   • Der Buchungslink bleibt in Aktions- und Rückhol-Mails auch dann drin,
+     wenn du im Entwurf oben eine eigene Vorlage wählst.
+   • Buchungslinks werden höchstens alle 10 Minuten nachgeladen, falls im
+     CRM keine angelegt sind.
+
+   1.7.3
+   • Team-Rangliste, Team-Tabelle im Monatsrückblick und Filter
+     „Teammitglied“ entfernt. Das Add-on zeigt nur noch dich.
+
+8. FÜRS TEAM
+   • Ordner einfach weitergeben. Jede Person meldet sich mit dem eigenen
+     CRM-Zugang an und sieht nur, was sie dort sehen darf.
+   • Name, Signatur und Ziele stellt jede Person selbst ein.
+   • Alle Daten bleiben auf dem eigenen Rechner. Ausnahmen, nur wenn man
+     sie selbst nutzt: Die Google-Kalender-Übertragung schickt Name,
+     Telefon und E-Mail des Termins an das eigene Google-Konto, und das
+     Diktat (🎤) wird von Chrome über Google in Text umgewandelt.
+
+
+INSTALLATION (ca. 1 Minute)
+---------------------------
+1. Den Ordner „lead-update-extension“ an einen festen Ort legen
+   (z. B. Dokumente). Nicht löschen, Chrome lädt die Erweiterung von dort.
+2. In Chrome oben in die Adresszeile eingeben:  chrome://extensions
+3. Oben rechts den „Entwicklermodus“ einschalten.
+4. Auf „Entpackte Erweiterung laden“ klicken und den Ordner
+   „lead-update-extension“ auswählen
+   (oder den Ordner einfach in das Chrome-Fenster ziehen).
+5. Oben rechts in Chrome auf das Puzzle-Symbol klicken und
+   „Lead-Update für PKV CRM“ anpinnen.
+
+
+ERSTER START
+------------
+1. Im CRM mit dem EIGENEN Zugang anmelden: https://pkv-crm.foxwebpages.com/leads
+2. Auf das Lead-Update-Symbol klicken. Der Bericht öffnet sich in einem neuen Tab.
+3. Oben auf „Einstellungen“ klicken und eintragen:
+   • Vorname (für die Begrüßung)
+   • Name unter E-Mails (Signatur in den Entwürfen)
+   • eigene Ziele (Anrufe pro Tag, Termine und Mandate pro Woche)
+   • optional: Backup-Ordner
+
+Tipp: Den Bericht am besten jeden Morgen einmal öffnen. Dann wird jeden Tag
+ein Stand gespeichert und die Erweiterung zeigt genau, was sich seit dem
+Vortag geändert hat (Anrufe, Statuswechsel, neue Termine, Wochenquote).
+
+
+UPDATE AUF EINE NEUE VERSION
+----------------------------
+Den alten Ordner durch den neuen ersetzen, dann in chrome://extensions bei
+„Lead-Update“ auf den runden Pfeil (Neu laden) klicken.
+Einstellungen und Verlauf bleiben dabei erhalten.
+
+
+PROBLEME?
+---------
+• „Bitte zuerst im CRM anmelden“ → im CRM einloggen, dann „Aktualisieren“.
+• „Keine Leads gefunden“ → CRM-Tab einmal neu laden, dann „Aktualisieren“.
+• Beim Komplett-Backup den CRM-Tab nicht schließen und Chrome nicht
+  minimieren, bis die Datei gespeichert ist.
+
+=====================================================================
+VERSION 2.0 · LEAD-COCKPIT
+=====================================================================
+Neu aufgebaut: Oben stehen Reiter für jede Anwendung, links hat jeder Reiter
+sein eigenes Hauptmenü.
+- 📊 Lead-Update: Heute zuerst, Anruf-Modus, Antworten, Nachfass-Folgen,
+  Wiedervorlagen, Hot Leads, Aufräumen, Alle Leads, Kunden & Chancen, Backup.
+- 🗂️ Pipeline: Board mit Spalten Neu bis Abschluss. Lead in eine andere Spalte
+  ziehen, Status wählen, „Im CRM setzen“. Filter: Hot, länger still, fehlende
+  Daten, Dubletten, Empfehlungen. Prognose und Abschlussquote oben.
+- ✉️ Aktion 2027: Beitragserhöhung Schritt für Schritt, Rückhol-Liste.
+- 📝 Vorlagen: alle Vorlagen als Karten, bearbeiten, Favoriten, neue anlegen,
+  Einwände, Export/Import. Neu: WhatsApp „Rückruf-Bitte nach Mailbox“.
+- 📅 Termine: heute und morgen, freie Zeiten mit passenden Leads, Fristen und
+  Geburtstage, Wiedervorlagen.
+- 📈 Auswertung: Wochenrückblick, Ziele, beste Anrufzeit, Provision, Lead-ROI.
+Über „＋“ neben den Reitern blendest du Reiter ein und aus.
+
+Oben rechts:
+- 🔔 Hinweise: Antworten, Überfälliges, Nachfass-Schritte, Fristen, Hot Leads.
+- ✉️ E-Mail-Postfächer: Gmail, Outlook, Strato (Einrichtung: E-MAIL-EINRICHTEN.txt).
+- ◧ Seitenleiste: das Cockpit rechts neben jeder Seite, auch neben dem CRM.
+- CRM-Symbol: deine Verbindungen. Weitere Accounts und Systeme (Trello,
+  HubSpot, Salesforce …) speichern, öffnen, wechseln. Meldest du dich im CRM
+  mit einem anderen Account an, erkennt das Cockpit ihn automatisch.
+  „🩺 Verbindung prüfen“ liest das CRM einmal testweise.
+
+🗂 Lead-Akte (Knopf an jeder Lead-Zeile, Klick auf eine Pipeline-Karte):
+Checkliste, Nachfass-Folge (Standard: Tag 1 Mail, Tag 3 WhatsApp, Tag 7 Anruf,
+Tag 14 Mail; änderbar in ⚙️), Verlauf mit gesendeten Mails und Antworten,
+fehlende Daten, Kündigungsfrist und Vertragsbeginn, Empfehlung.
+
+Anruf-Modus: „🎯 Fokus-Modus“, Einwand-Helfer, Ersparnis-Rechner mit PDF für den
+Kunden, freie Termine. Nach „Nicht erreicht“ erscheint beim nächsten Lead der
+Knopf „Rückruf-Bitte per WhatsApp“ für den vorherigen.
+
+Hintergrund: ⚡ Speed-to-Lead prüft bei offenem CRM alle 5 Minuten und meldet
+neue Leads mit Ton, bis du klickst. Freitags 15 Uhr kommt der Wochenrückblick.
+Einstellungen und Vorlagen werden über dein Chrome-Konto auf deine Geräte
+synchronisiert (wenn Chrome-Sync an ist). Beim ersten Start hilft der
+🧭 Einrichtungsassistent (auch unten links und in ⚙️).
+
+=====================================================================
+VERSION 2.1 · ANRUF-DURCHLAUF
+=====================================================================
+Neuer Reiter „📞 Anruf-Durchlauf“ (zweiter Reiter oben).
+
+Deine Liste selbst zusammenstellen:
+- Rechts „➕ Leads hinzufügen“: Filter Jetzt anrufen, Hot, Nicht erreicht, Neu,
+  Fällig heute, Nachfass-Reihe fällig, WhatsApp statt Anruf, Eingeschlafen,
+  Angebot / Mandat, Alle offenen. Dazu Suche, Leadquelle, Gesellschaft und
+  Mindestbeitrag.
+- Einzeln mit „＋“, angehakte mit „＋ Ausgewählte“, alles mit „＋ Alle“ oder
+  „📋 Als neue Liste“.
+- Überall im Add-on steht an jeder Lead-Zeile „＋📞“: holt den Lead in die
+  aktuelle Liste.
+- Mehrere Listen: oben auswählen, „＋ Neue Liste“, Umbenennen, Löschen (zweiter
+  Klick zur Sicherheit). Listen liegen nur im Add-on, im CRM ändert sich nichts.
+- In der Liste: ↑ ↓ verschieben, ✕ entfernen, sortieren nach bester Zeit,
+  Score oder Beitrag, „Erledigte raus“, „Ergebnisse zurücksetzen“.
+
+Durchlauf:
+- „▶️ Durchlauf starten“ öffnet den Anruf-Modus nur mit deiner Liste. Die
+  Nummer wird automatisch kopiert. Ergebnis klicken (Tasten 1 bis 5), der
+  nächste Lead kommt sofort. ▶️ an einer Zeile startet ab diesem Lead.
+- Ein abgebrochener Durchlauf macht beim nächsten Start beim ersten offenen
+  Lead weiter.
+- Ins CRM wird wie bisher nur beim Klick auf ein Ergebnis geschrieben.
+
+Neu für jeden Lead (auch im normalen Anruf-Modus):
+- 🕐 Beste Anrufzeit: aus deinen eigenen Anrufen, sonst aus dem CRM-Verlauf
+  (Komplett-Backup) oder Wunschzeit aus den Notizen. Grün = passt jetzt.
+- 📵 Erreichbarkeits-Zähler: wie oft hintereinander nicht erreicht. Ab 3
+  (änderbar) schlägt das Add-on WhatsApp statt Anruf vor.
+- 🔁 Nachfass-Reihe: nach „nicht erreicht“ feste Abstände, Standard Tag 1
+  Anruf, Tag 2 Anruf, Tag 4 WhatsApp, Tag 7 Anruf, Tag 14 Mail. Bei
+  „erreicht“, „Termin“ oder „kein Interesse“ endet die Reihe.
+- 💶 Potenzial-Score: hoher Beitrag und lang laufender Tarif bekommen
+  Pluspunkte und rücken in „Jetzt anrufen“ nach oben (Tarif-Alter braucht das
+  Komplett-Backup).
+- 📚 Einwand-Bibliothek im Anruf-Modus: 14 Einwände mit Antworten, Suche,
+  eigene Einwände speichern. Klick kopiert die Antwort.
+
+Weitere Karten im Reiter:
+- 🎯 Gesprächs-Vorbereitung: Termine heute und morgen mit Daten, Notizen,
+  Erhöhung 2027 und Fragen-Checkliste, auch zum Drucken.
+- 📈 Terminquote: Anrufe, Erreicht und Termine nach Leadquelle, nach
+  Durchlauf-Liste und nach Uhrzeit. Zählt ab Version 2.1 jedes Ergebnis.
+- 💤 Eingeschlafene Leads: offen, seit 30 Tagen (änderbar) keine Aktivität.
+  „Wecken“ per WhatsApp oder Mail, immer mit deinem Buchungslink und Namen.
+- 🤝 Empfehlung anfragen: frische Abschlüsse, per WhatsApp oder Mail.
+
+Einstellungen (⚙️, Block „📞 Anruf-Durchlauf“): Nummer kopieren, Potenzial-
+Score, WhatsApp ab x Fehlversuchen, Nachfass-Reihe, Tage bis eingeschlafen.
+Alles bleibt lokal in Chrome.
+
+=====================================================================
+VERSION 2.2 · MEHR HILFE BEIM TELEFONIEREN
+=====================================================================
+Im Anruf-Modus:
+- 📜 Skript: Gesprächsleitfaden je Situation (Erstkontakt, Endlich erreicht,
+  Rückruf, Termin verpasst, Mandat, Angebot, Rückhol, Erhöhung 2027). Wird
+  passend zum Status gewählt. „✏️ Skript bearbeiten“ speichert deine Fassung.
+- 🍅 Anruf-Blöcke: oben „Block starten“ (Taste B). 25 Minuten anrufen mit
+  Zähler, dann 5 Minuten Pause. Zeiten in ⚙️ änderbar.
+- Grund bei Absage: vor „✖ Kein Interesse“ einen Grund wählen. Die Auswertung
+  steht unter „🚫 Absage-Gründe“.
+- 🧾 Zusammenfassung: Stichpunkte mit Komma ins Notizfeld schreiben, Klick
+  macht daraus einen sauberen Satz, z. B. „Telefonat geführt. Hat Unterlagen
+  bereit. Nächster Schritt: Rückruf Montag.“ Ins CRM geht sie erst mit deinem
+  Klick. Die Gesprächsdauer steht nur in deiner eigenen Notiz.
+- ❌ Falsche Nummer: merkt die Nummer als falsch und springt weiter (nur im
+  Add-on). Der Lead fällt aus Anruf-Modus und Durchlauf.
+- 📝 Nur eigene Notiz (Taste K) speichert das Notizfeld nur im Add-on.
+  „💾 Notiz jetzt ins CRM“ schreibt es ins CRM.
+- Tastenkürzel: Umschalt+1 bis 9 fügt deine Notiz-Bausteine ein.
+- Nach „📅 Termin vereinbart“: Datum wählen und Bestätigung per WhatsApp
+  schicken (du klickst selbst auf Senden).
+
+Notizen ins CRM (neu):
+- Schnell-Notiz mit Alt+N, auch in der 🗂 Lead-Akte. Zwei Knöpfe:
+  „Nur im Add-on“ oder „Speichern + ins CRM“.
+- „Speichern + ins CRM“ schreibt genau deinen Text über deine eigene
+  CRM-Anmeldung ins Notizfeld der Leadseite. Im CRM steht dein Name, wie wenn
+  du es selbst eintippst. Kein Zusatz, kein Hinweis auf das Add-on.
+- Klappt es nicht, bleibt die Notiz im Add-on gespeichert.
+
+Reiter „📞 Anruf-Durchlauf“, neu dazu:
+- ✅ Aufgaben: entstehen automatisch nach „nicht erreicht“ (nächster Schritt
+  der Nachfass-Reihe), „Rückruf“ und „Termin“. Eigene Aufgaben in der Akte.
+  Fällige Aufgaben stehen auch im Tagesbericht.
+- ⚠️ Braucht Aufmerksamkeit: Hot Leads ohne Bewegung, Angebote seit 3 Tagen,
+  Mandate seit 7 Tagen, Termin ohne Datum, überfällige Wiedervorlagen,
+  Antworten. Als Filter und im Tagesbericht.
+- ⭐ Gespeicherte Ansichten: Filter, Suche, Quelle, Gesellschaft und Beitrag
+  unter einem Namen speichern.
+- 🧮 Wochenziel-Rechner: wie viele Anrufe du pro Tag für dein Terminziel
+  brauchst, nach deiner echten Terminquote.
+- ☎️ Nummern prüfen: zu kurze, zu lange oder doppelte Nummern.
+- ☀️ Tagesstart: morgens beim ersten Öffnen (vor 12 Uhr) Termine, Aufgaben,
+  Plan und „Tagesliste anlegen und starten“.
+- 🌙 Feierabend: kommt mit der Abend-Erinnerung. Zahlen des Tages, kurze
+  Fragen, „Liste für morgen anlegen“.
+
+🗂 Lead-Akte, neu dazu:
+- 📎 Dokumente & Fotos: Erhöhungsschreiben, Police, Fotos ablegen. Bleiben
+  nur auf diesem Rechner.
+- Aufgaben, Schnell-Notiz, ♻️ Rückhol-Mail (bei abgesagten Leads, mit
+  Buchungslink und Namen), Nummer als falsch markieren.
+
+Pipeline: pro Spalte „≈ erwartet“ (Jahresbeitrag mal Abschlusschance) und oben
+„Erwartete Beiträge / Jahr“.
+
+Google Kalender: ist er verbunden, zählen belegte Zeiten aus Google bei den
+freien Zeiten mit (siehe GOOGLE-KALENDER.txt).
+
+🎤 Diktat ist jetzt standardmäßig aus und erst nach Einschalten in ⚙️ da
+(nutzt die Spracherkennung von Google).
+
+
+=====================================================================
+VERSION 2.3 · DAS GROSSE UPDATE (48 PUNKTE)
+=====================================================================
+Fast alles lässt sich in ⚙️ unter „Version 2.3“ einzeln ausschalten.
+Ins CRM wird weiter nur per Klick geschrieben. Alles andere bleibt lokal.
+
+Sicherheit:
+- 💾 Backup: Menü „Lead-Update“ → „Cockpit-Backup speichern“ / „Backup einspielen“.
+  Sichert Listen, Notizen, Aufgaben, Vorlagen, Einstellungen und Dokumente.
+  Auf Wunsch abends automatisch (die letzten 7 Tage).
+- 🩺 Selbsttest: prüft, ob das CRM richtig gelesen wird, und warnt, wenn
+  plötzlich viele Felder fehlen.
+- ↩️ Rückgängig nach Ergebnis: in ⚙️ Sekunden einstellen (0 = aus). Erst
+  nach Ablauf geht der Eintrag ins CRM.
+
+Im Anruf-Modus:
+- Oben: Ruhezeiten-Warnung (Sonntag, Feiertag, vor/nach deinen Anrufzeiten),
+  Zeitzonen-Hinweis bei Auslandsnummern und deine 📌 persönliche Notiz.
+- Notiz-Vorschläge unter den Bausteinen, ein Klick fügt sie ein.
+- 🧰 Werkzeuge (aufklappen, Taste R): Rückruf mit Uhrzeit (Erinnerung als
+  Chrome-Meldung), WhatsApp-Varianten, Ersparnis-Rechner (grobe Schätzung),
+  Bedarfsanalyse, Lead pausieren (Taste P), Übergabe an Berater.
+- 🎉 Kleiner Erfolgs-Moment bei „Termin vereinbart“.
+
+Anruf-Durchlauf:
+- 🆕 Neue Leads kommen mit Ton ganz oben in die aktive Liste.
+- ☕ Pausen-Hinweis nach 10 Minuten ohne Ergebnis.
+- „Weitermachen?“-Leiste, wenn ein Durchlauf unterbrochen wurde.
+- 🎯 Fokus-Modus: nur Liste und Start, alles andere ausgeblendet.
+- 🏷️ Eigene Etiketten (Tags) als Filter. Neue Filter: Daten-Lücken,
+  Anlass, Pausiert.
+- ✅ Vorbereitungs-Checkliste zum Abhaken.
+- Neue Karten: Termin-Nachkontrolle (Danke-WhatsApp), Angebot-Nachfassung
+  (2, 5, 10 Tage), Übergaben, Vorlagen-Vergleich, beste Tage und Zeiten,
+  Wochen-Coach (freitags), Leadquelle in € pro Termin, Puffer-Blöcke,
+  Wochenvorschau (montags), Anlässe, Leads ohne nächsten Schritt.
+- 🗓️ Monats-PDF mit deinen Zahlen.
+
+Lead-Akte:
+- Verlauf filtern, Etiketten, persönliche Notiz, pausieren bis Datum,
+  Nachricht für später planen (Erinnerung im Tagesbericht),
+  Kunden-PDF mit deinem Namen und Buchungslink, Übergabe-Notiz kopieren.
+
+Überall:
+- 🚦 Ampel an jedem Lead: rot überfällig, gelb heute, grün geplant,
+  grau kein nächster Schritt.
+- Strg/⌘ + K: Befehls-Palette (Befehle, Leads, auch Teil-Nummern).
+- ? zeigt alle Tastenkürzel. Notiz-Suche über alle Notizen.
+- 📋 Zwischenablage-Verlauf, Schriftgröße, Start-Ansicht wählbar.
+- 🎤 Beim Diktat werden „Komma“, „Punkt“, „Fragezeichen“ zu Satzzeichen.

@@ -1,0 +1,35 @@
+E-MAIL IM LEAD-COCKPIT EINRICHTEN (Version 2.0)
+================================================
+
+Oben rechts auf ✉️ klicken, dann „＋ Postfach“. Mit verbundenem Postfach
+gehen Mails direkt aus dem Add-on raus („📤 Senden über …“ im Entwurf), und
+Antworten deiner Kunden erscheinen oben in „Heute zuerst“ und unter 🔔.
+Ohne Postfach öffnen sich Mails wie bisher im Mailprogramm.
+Das Add-on speichert keine Passwörter.
+
+Die Weiterleitungs-URI für Google und Microsoft lautet:
+  https://kilhfaljomkaiepggdhglbglngfdcpbb.chromiumapp.org/
+
+1) GMAIL
+   - Gleiches Google-Cloud-Projekt wie beim Google Kalender (siehe GOOGLE-KALENDER.txt).
+   - Unter „APIs & Dienste“ zusätzlich die „Gmail API“ aktivieren.
+   - Beim OAuth-Zustimmungsbildschirm die Bereiche gmail.send und gmail.readonly hinzufügen
+     und deine eigene Adresse als Testnutzer eintragen.
+   - Client-ID im Add-on bei Gmail eintragen, „Mit Google anmelden“.
+
+2) OUTLOOK / MICROSOFT 365
+   - https://entra.microsoft.com → App-Registrierungen → Neue Registrierung.
+   - Kontotyp: „Konten in einem beliebigen Organisationsverzeichnis und persönliche Microsoft-Konten“.
+   - Plattform „Single-Page-Anwendung“ mit der Weiterleitungs-URI oben,
+     „Zugriffstoken (implizite Flows)“ einschalten.
+   - API-Berechtigungen (delegiert): Mail.Send, Mail.Read, User.Read.
+   - Anwendungs-ID (Client-ID) im Add-on bei Outlook eintragen, „Mit Microsoft anmelden“.
+
+3) STRATO
+   Ein Chrome-Add-on kann Strato (IMAP/SMTP) nicht direkt ansprechen. Dafür gibt es
+   einen kleinen Vermittler im Ordner strato-relay (server.js). Er läuft auf einem eigenen
+   Server mit HTTPS (z. B. kleiner V-Server, ca. 3 bis 5 Euro im Monat).
+   - npm i express nodemailer imapflow
+   - Starten mit RELAY_KEY (eigener langer Schlüssel), MAIL_USER (Strato-Adresse), MAIL_PASS.
+   - Im Add-on bei Strato eintragen: deine Adresse, die HTTPS-Adresse des Vermittlers, den Schlüssel.
+   - Chrome fragt einmal nach der Freigabe für diese Adresse.

@@ -1,0 +1,68 @@
+TERMINE AUTOMATISCH IN DEN GOOGLE KALENDER – einmalige Einrichtung
+==================================================================
+
+Ohne Einrichtung geht es sofort: Bei jedem Termin im Bericht gibt es den
+Knopf 📅. Ein Klick öffnet Google Kalender mit allen Angaben, dort nur
+noch „Speichern“ drücken.
+
+Für die VOLLAUTOMATISCHE Übertragung (neue und verschobene Termine landen
+ohne Klick im Kalender) braucht Google einmal einen eigenen, kostenlosen
+Zugang. Das macht EINE Person (z. B. Ray) und gibt die Client-ID an das
+Team weiter. Dauer: ca. 10 Minuten.
+
+1. Projekt anlegen
+   https://console.cloud.google.com öffnen, mit deinem Google-Konto
+   anmelden. Oben auf die Projektauswahl → „Neues Projekt“ →
+   Name: Lead-Update → Erstellen.
+
+2. Google Kalender freischalten
+   Menü → „APIs & Dienste“ → „Bibliothek“ → nach „Google Calendar API“
+   suchen → „Aktivieren“.
+
+3. Zustimmungsbildschirm (OAuth) einrichten
+   Menü → „APIs & Dienste“ → „OAuth-Zustimmungsbildschirm“
+   (heißt teils auch „Google Auth Platform“) → „Los gehts“:
+   • App-Name: Lead-Update, Support-E-Mail: deine Adresse
+   • Zielgruppe: „Extern“
+   • Kontaktdaten: deine Adresse → Erstellen
+   Danach unter „Zielgruppe“ → „Testnutzer“ → „Nutzer hinzufügen“:
+   deine Gmail-Adresse und die Adressen der Kollegen eintragen
+   (bis zu 100 Personen).
+   Unter „Datenzugriff“ → „Bereiche hinzufügen“ → nach „calendar.events“
+   suchen und anhaken → Speichern.
+
+4. Client-ID erstellen
+   Unter „Clients“ (bzw. „Anmeldedaten“) → „Client erstellen“ →
+   Anwendungstyp: „Webanwendung“, Name: Lead-Update.
+   Bei „Autorisierte Weiterleitungs-URIs“ → „URI hinzufügen“ und genau
+   diese Adresse eintragen (steht auch in den Einstellungen der Erweiterung):
+
+       https://kilhfaljomkaiepggdhglbglngfdcpbb.chromiumapp.org/
+
+   → Erstellen. Die angezeigte Client-ID kopieren
+   (sieht so aus: 1234567890-abc...apps.googleusercontent.com).
+
+5. In der Erweiterung verbinden
+   Lead-Update → ⚙️ Einstellungen → „Google Kalender“:
+   Client-ID einfügen → „Mit Google verbinden“ → Google-Konto wählen.
+   Google zeigt „Google hat diese App nicht überprüft“ → „Weiter“
+   (es ist eure eigene App) → Kalender-Zugriff erlauben.
+   Fertig: Ab jetzt werden Termine bei jedem Öffnen des Berichts
+   (auch beim automatischen Bericht um 8 Uhr) übertragen.
+
+GUT ZU WISSEN
+• Jede Person verbindet ihr EIGENES Google-Konto, die Client-ID ist für
+  alle gleich. Neue Kollegen vorher in Schritt 3 als Testnutzer eintragen.
+• Pro Lead gibt es genau einen Kalendertermin. Wird der Termin im CRM
+  verschoben, wird er im Kalender mit verschoben – keine Dubletten.
+• Eingetragen werden nur Termine (keine Wiedervorlagen), mit Telefon,
+  E-Mail, Gesellschaft und Link zum Lead im CRM.
+• Die Daten gehen direkt von deinem Chrome an deinen Google Kalender,
+  über keinen anderen Server.
+
+NEU IN VERSION 2.2: FREIE ZEITEN AUS GOOGLE
+Ist der Kalender verbunden, liest das Add-on alle 15 Minuten deine belegten
+Zeiten der nächsten 4 Tage (gleicher Zugang, keine neue Berechtigung). Unter
+„📅 Termine“ → „🕳️ Freie Zeiten“ und im Anruf-Modus erscheinen dann nur noch
+Zeiten, die im CRM UND in Google frei sind. Ohne Verbindung wird nichts an
+Google geschickt.

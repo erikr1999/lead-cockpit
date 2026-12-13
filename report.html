@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead-Cockpit</title>
+  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="design27.css">
+  <link rel="stylesheet" href="v2.css">
+  <link rel="stylesheet" href="v21.css">
+  <link rel="stylesheet" href="v22.css">
+  <link rel="stylesheet" href="v23.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="36" height="36">
+        <div>
+          <h1 id="greeting">Lead-Update</h1>
+          <p id="subtitle" class="muted">Wird geladen …</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="backup" class="btn ghost" hidden title="Alle Leads mit allen Feldern als CSV-Datei auf diesem Rechner speichern">⬇️ Backup (CSV)</button>
+        <button id="lock" class="btn ghost icon-btn" hidden title="Jetzt sperren (PIN)">🔒</button>
+        <button id="theme" class="btn ghost icon-btn" title="Darstellung wechseln">🌓</button>
+        <button id="open-settings" class="btn ghost" title="Einstellungen">⚙️ Einstellungen</button>
+        <a class="btn ghost" href="https://pkv-crm.foxwebpages.com/leads" target="_blank" rel="noopener">CRM öffnen</a>
+        <button id="reload" class="btn primary">Aktualisieren</button>
+      </div>
+    </div>
+    <nav class="wrap tabs" id="tabs" hidden>
+      <button class="tab active" data-tab="today">Tagesbericht</button>
+      <button class="tab" data-tab="leads">Alle Leads</button>
+      <button class="tab" data-tab="chances">Kunden &amp; Chancen</button>
+      <button class="tab" data-tab="goals">Ziele &amp; Auswertung</button>
+        <div class="qsearch" id="qsearch" hidden>
+        <input type="search" id="qs" placeholder="🔎 Lead suchen: Name, Nummer, E-Mail (Strg+K)" autocomplete="off">
+        <div id="qs-results" class="qs-results" hidden></div>
+        </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="state" class="state">
+      <div class="spinner"></div>
+      <p>Ich lese gerade alle Leads aus deinem CRM … (dauert etwa 10 Sekunden)</p>
+    </div>
+    <div id="banner"></div>
+    <div id="view-today" class="view" hidden></div>
+    <div id="view-leads" class="view" hidden></div>
+    <div id="view-chances" class="view" hidden></div>
+    <div id="view-goals" class="view" hidden></div>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="dlg">
+      <h2>Einstellungen <span class="muted small" id="app-version"></span></h2>
+      <p class="muted">Wird nur in diesem Chrome gespeichert. Jede Person im Team stellt das für sich selbst ein.</p>
+      <label>Dein Vorname (für die Begrüßung)<input name="firstName" autocomplete="given-name" placeholder="z. B. Raymond"></label>
+      <label>Name unter E-Mails (Signatur)<input name="sender" autocomplete="name" placeholder="z. B. Raymond Poljak"></label>
+      <label>Darstellung<select name="density"><option value="comfort">Komfort – große Schrift, viel Platz</option><option value="compact">Kompakt – mehr auf einen Blick</option></select></label>
+      <div class="dlg-grid">
+        <label>Anrufe pro Tag (Ziel)<input name="callsPerDay" type="number" min="0" step="1"></label>
+        <label>Termine pro Woche (Ziel)<input name="apptsPerWeek" type="number" min="0" step="1"></label>
+        <label>Mandate pro Woche (Ziel)<input name="mandatesPerWeek" type="number" min="0" step="1"></label>
+      </div>
+      <h3 class="dlg-sub">Automatik &amp; Erinnerungen</h3>
+      <div class="dlg-grid">
+        <label class="check-line"><span><input type="checkbox" name="autoReport"> Tagesbericht automatisch öffnen um</span><input name="autoTime" type="time"></label>
+        <label class="check-line"><span><input type="checkbox" name="remind"> Erinnerung vor Terminen (Min.)</span><input name="remindMin" type="number" min="1" max="120" step="1"></label>
+        <label>Liegengeblieben ab (Tagen ohne Kontakt)<input name="staleDays" type="number" min="1" step="1"></label>
+        <label class="check-line"><span><input type="checkbox" name="prep"> Leitfaden vor Terminen öffnen (Min.)</span><input name="prepMin" type="number" min="1" max="60" step="1"></label>
+        <label class="check-line"><span><input type="checkbox" name="evening"> Tagesabschluss-Hinweis um</span><input name="eveningTime" type="time"></label>
+        <label>Eigene Texte<button type="button" class="btn small" id="open-templates">✏️ Vorlagen bearbeiten</button></label>
+      </div>
+      <label>Provision in Monatsbeiträgen (optional, für Prognose, Wert pro Lead und Provisions-Übersicht)<input name="commission" type="number" min="0" step="0.5" placeholder="z. B. 8"></label>
+      <h3 class="dlg-sub">Anrufen &amp; Nachfassen</h3>
+      <div class="dlg-grid">
+        <label>Nachfass-Plan: wieder anrufen nach (Tagen)<input name="nfGaps" placeholder="2,5,10"></label>
+        <label>Pause nach so vielen Fehlversuchen<input name="pauseAfter" type="number" min="0" step="1"></label>
+        <label>Pause dauert (Tage)<input name="pauseDays" type="number" min="1" step="1"></label>
+        <label>Rückhol-Liste: Absagen nach (Tagen)<input name="winbackDays" type="number" min="30" step="10"></label>
+        <label>Angebot anfragen: nachhaken nach (Tagen)<input name="offerWait" type="number" min="1" step="1"></label>
+        <label>Angebot da: besprechen nach (Tagen)<input name="offerTalk" type="number" min="1" step="1"></label>
+      </div>
+      <label>Notiz-Bausteine (einer pro Zeile)<textarea name="noteSnippets" rows="4"></textarea></label>
+      <h3 class="dlg-sub">Tagesplan</h3>
+      <div class="dlg-grid">
+        <label>Arbeitsbeginn<input name="workStart" type="time"></label>
+        <label>Feierabend<input name="workEnd" type="time"></label>
+        <label>Mittagspause ab<input name="lunch" type="time"></label>
+        <label>Minuten pro Anruf (Schnitt)<input name="minPerCall" type="number" min="1" max="30" step="1"></label>
+      </div>
+      <h3 class="dlg-sub">Buchungslinks (aus deinem CRM-Kalender)</h3>
+      <p class="small muted" id="booking-state"></p>
+      <div class="dlg-grid">
+        <label>Standard-Link für {buchungslink}<select name="bookingDefault"></select></label>
+        <label class="check-line"><span><input type="checkbox" name="bookingInDrafts"> Link automatisch in Nachfass-Entwürfe (nicht erreicht, No Show, Termin)</span></label>
+      </div>
+      <h3 class="dlg-sub">Wächter, Ruhe-Modus &amp; Sicherheit</h3>
+      <div class="dlg-grid">
+        <label class="check-line"><span><input type="checkbox" name="watch"> Stiller Wächter: CRM prüfen alle (Min.)</span><input name="watchMin" type="number" min="15" max="240" step="5"></label>
+        <label class="check-line"><span><input type="checkbox" name="quietWeekend"> Ruhe am Wochenende</span></label>
+        <label>Ruhe-Modus ab (Feierabend)<input name="quietFrom" type="time"></label>
+        <label>Ruhe-Modus bis (morgens)<input name="quietTo" type="time"></label>
+        <label class="check-line"><span><input type="checkbox" name="backupRemind"> Freitags an das Komplett-Backup erinnern</span></label>
+        <label>Automatisch sperren nach (Min. ohne Nutzung)<input name="lockMin" type="number" min="1" max="240" step="1"></label>
+      </div>
+      <div class="dir-row">
+        <div><div class="small muted">PIN-Sperre für den Bericht</div><b id="pin-state">Keine PIN</b></div>
+        <div class="dir-btns"><button type="button" class="btn small" id="pin-set">🔒 PIN festlegen</button><button type="button" class="btn small ghost" id="pin-off" hidden>PIN entfernen</button></div>
+      </div>
+      <h3 class="dlg-sub">Google Kalender</h3>
+      <div class="gcal-box">
+        <p class="small muted" id="gcal-state">Nicht verbunden. Ohne Verbindung gibt es bei jedem Termin den Knopf „📅 In Google Kalender“.</p>
+        <label>Google-Client-ID (einmalig, siehe Anleitung GOOGLE-KALENDER.txt)<input name="gcalClientId" placeholder="123456-abc.apps.googleusercontent.com"></label>
+        <div class="small muted">Weiterleitungs-URI für die Google Cloud Console: <code id="gcal-redirect">–</code></div>
+        <div class="dlg-grid">
+          <label class="check-line"><span><input type="checkbox" name="gcalAuto"> Termine automatisch eintragen</span></label>
+          <label>Termindauer im Kalender (Min.)<input name="gcalMinutes" type="number" min="15" step="15"></label>
+        </div>
+        <div class="dir-btns"><button type="button" class="btn small" id="gcal-connect">🔗 Mit Google verbinden</button><button type="button" class="btn small" id="gcal-sync" hidden>Jetzt übertragen</button><button type="button" class="btn small ghost" id="gcal-disconnect" hidden>Trennen</button></div>
+      </div>
+      <div class="dir-row">
+        <div><div class="small muted">Backup-Ordner (für CSV-Dateien)</div><b id="backup-dir-name">Download-Ordner (Standard)</b></div>
+        <div class="dir-btns"><button type="button" class="btn small" id="backup-dir-pick">📁 Ordner wählen</button><button type="button" class="btn small ghost" id="backup-dir-reset" hidden>Zurücksetzen</button></div>
+      </div>
+      <div class="dlg-actions">
+        <button value="cancel" class="btn ghost">Abbrechen</button>
+        <button value="save" class="btn primary" id="save-settings">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="backup-dlg">
+    <form method="dialog" class="dlg">
+      <h2>⬇️ Backup als CSV</h2>
+      <p class="muted">Die Datei wird <span id="backup-where">in deinem Download-Ordner</span> gespeichert und lässt sich mit Excel öffnen. Den Ordner kannst du unter ⚙️ Einstellungen ändern.</p>
+      <div class="backup-opt">
+        <div><b>Schnell-Backup</b><div class="muted small">Alle Leads mit Status, Kontaktdaten, Gesellschaft, Beitrag, Anrufen, Terminen, Liste und Team. Sofort fertig.</div></div>
+        <button type="button" class="btn" id="backup-quick">Speichern</button>
+      </div>
+      <div class="backup-opt">
+        <div><b>Komplett-Backup</b><div class="muted small">Zusätzlich alle Kundendaten (Geburtsdatum, Adresse, Tarif, Notizen …) und der komplette Aktivitätsverlauf mit allen Kommentaren. Das CRM blättert dafür jeden Lead einzeln durch – dauert etwa <span id="backup-eta">10</span> Minuten. Der CRM-Tab kommt dafür nach vorne, bitte dort nichts anklicken. Danach geht es automatisch hierher zurück.</div></div>
+        <button type="button" class="btn primary" id="backup-full">Starten</button>
+      </div>
+      <div class="backup-opt daily"><div><b>Tages-Backups</b><div class="muted small">Bei jedem Öffnen wird automatisch ein Schnell-Backup gemerkt (die letzten 7 Tage, im Browser und – falls gewählt – im Backup-Ordner).</div><div class="chips" id="daily-list"></div></div></div>
+      <div id="backup-progress" hidden>
+        <div class="goal-head"><span id="backup-note">Lese Leads …</span><b id="backup-count"></b></div>
+        <div class="bar big"><span class="bar-fill blue" id="backup-bar" style="width:2%"></span></div>
+      </div>
+      <div class="dlg-actions"><button value="close" class="btn ghost" id="backup-close">Schließen</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="draft">
+    <form method="dialog" class="dlg">
+      <div class="seq-bar" id="draft-seq" hidden></div>
+      <h2 id="draft-title">Entwurf</h2>
+      <p class="muted" id="draft-sub"></p>
+      <div class="draft-tools"><select id="draft-tpl" title="Andere Vorlage einsetzen"></select><button type="button" class="btn small ghost" id="draft-tpl-edit" title="Vorlagen anlegen und bearbeiten">✏️ Vorlagen</button></div>
+      <label>Betreff<input id="draft-subject"></label>
+      <label>Text<textarea id="draft-body" rows="12"></textarea></label>
+      <div class="dlg-actions">
+        <button value="close" class="btn ghost">Schließen</button>
+        <button type="button" class="btn" id="draft-copy">Text kopieren</button>
+        <select id="draft-wa-sel" title="WhatsApp-Vorlage" hidden></select><a class="btn" id="draft-wa" target="_blank" rel="noopener" href="#" hidden>💬 WhatsApp</a>
+        <a class="btn primary" id="draft-mail" href="#">Im Mailprogramm öffnen</a>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="act-dlg">
+    <form method="dialog" novalidate class="dlg">
+      <h2 id="act-title">Aktion im CRM</h2>
+      <p class="muted" id="act-sub">Wird direkt in deinem CRM eingetragen.</p>
+      <div class="crm-notes" id="act-notes"></div>
+      <div class="act-grid">
+        <button type="button" class="btn act" data-act="notReached">📵 Nicht erreicht<small>Anrufversuch +1 und Notiz „n.e“</small></button>
+        <button type="button" class="btn act" data-act="call">➕ Anrufversuch<small>Nur den Zähler erhöhen</small></button>
+        <button type="button" class="btn act" data-act="followTomorrow">🔁 Wiedervorlage morgen<small>Über „Morgen“ im CRM</small></button>
+        <button type="button" class="btn act" id="act-campaign">🤖 Kampagne „nicht erreicht“<small>Das CRM schickt seine E-Mails (mit Rückfrage)</small></button>
+        <button type="button" class="btn act" id="act-archive">🗄 Als alten Lead markieren<small>Lead wandert im CRM unter „Alte Leads“</small></button>
+      </div>
+      <div class="act-row"><select id="act-status"></select><button type="button" class="btn" data-act="status">Status setzen</button></div>
+      <div class="act-row"><input id="act-comment" placeholder="Notiz für das CRM …"><button type="button" class="btn icon-btn" data-dictate="act-comment" title="Notiz einsprechen">🎤</button><button type="button" class="btn" data-act="comment">Notiz speichern</button></div>
+      <div class="snips" data-snips="act-comment"></div>
+      <p id="act-result" class="act-result" hidden></p>
+      <div class="undo-slot"></div>
+      <div class="dlg-actions"><a class="btn ghost" id="act-open" target="_blank" rel="noopener">Im CRM öffnen</a><button value="close" class="btn ghost">Schließen</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="guide-dlg">
+    <form method="dialog" novalidate class="dlg wide">
+      <h2 id="guide-title">Gesprächsleitfaden</h2>
+      <div id="guide-body"></div>
+      <div class="dlg-actions"><button value="close" class="btn primary">Schließen</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="call-dlg">
+    <form method="dialog" novalidate class="dlg wide">
+      <div class="card-head"><h2>📞 Anruf-Modus</h2><span class="muted" id="call-progress"></span></div>
+      <div class="bar"><span class="bar-fill blue" id="call-bar" style="width:0%"></span></div>
+      <div id="call-body"></div>
+      <div class="call-actions" id="call-actions">
+        <button type="button" class="btn" data-res="notReached">📵 Nicht erreicht <kbd>1</kbd></button>
+        <button type="button" class="btn" data-res="reached">✅ Erreicht <kbd>2</kbd></button>
+        <button type="button" class="btn primary" data-res="termin">📅 Termin vereinbart <kbd>3</kbd></button>
+        <button type="button" class="btn" data-res="later">🔁 Rückruf morgen <kbd>4</kbd></button>
+        <button type="button" class="btn" data-res="noInterest">✖ Kein Interesse <kbd>5</kbd></button>
+        <button type="button" class="btn ghost" data-res="skip">⏭ Überspringen <kbd>→</kbd></button>
+      </div>
+      <div class="undo-slot"></div>
+      <p class="muted small">Jeder Knopf zählt einen Anrufversuch, trägt Status und Notiz im CRM ein und springt zum nächsten Lead. Bei „Termin vereinbart“ öffnet sich der Lead im CRM, damit du das Datum einträgst. Tasten: <kbd>1</kbd>–<kbd>5</kbd> Ergebnis, <kbd>→</kbd> überspringen, <kbd>←</kbd> zurück, <kbd>N</kbd> Notiz, <kbd>D</kbd> diktieren, <kbd>W</kbd> WhatsApp, <kbd>T</kbd> Gesprächs-Timer, <kbd>Z</kbd> Status rückgängig.</p>
+      <div class="dlg-actions"><button value="close" class="btn ghost">Beenden</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="tpl-dlg">
+    <form method="dialog" novalidate class="dlg wide">
+      <div class="card-head"><h2>✏️ Vorlagen</h2><button type="button" class="btn small primary" id="tpl-new">+ Neue Vorlage</button></div>
+      <p class="muted">Eigene E-Mail- und WhatsApp-Vorlagen anlegen, in Kategorien sortieren, mit ⭐ als Favorit markieren und löschen. Standardvorlagen kannst du anpassen und jederzeit zurücksetzen.</p>
+      <div class="tpl-wrap">
+        <div class="tpl-side" id="tpl-side"></div>
+        <div class="tpl-main">
+          <div class="dlg-grid">
+            <label>Name<input id="tpl-name" placeholder="z. B. Unterlagen fehlen"></label>
+            <label>Kategorie<select id="tpl-cat"></select></label>
+            <label>Art<select id="tpl-kind"><option value="email">E-Mail</option><option value="wa">WhatsApp</option></select></label>
+          </div>
+          <p class="small muted" id="tpl-state"></p>
+          <label id="tpl-subject-wrap">Betreff<input id="tpl-subject"></label>
+          <label>Text<textarea id="tpl-body" rows="9"></textarea></label>
+          <div class="ph-row" id="tpl-ph"></div>
+          <select id="tpl-lead"></select>
+          <div class="tpl-preview" id="tpl-preview"></div>
+          <div class="dlg-actions">
+            <button type="button" class="btn ghost" id="tpl-fav">☆ Als Favorit</button>
+            <button type="button" class="btn ghost" id="tpl-dup">Duplizieren</button>
+            <button type="button" class="btn ghost" id="tpl-del">🗑 Löschen</button>
+            <button type="button" class="btn primary" id="tpl-save">Speichern</button>
+          </div>
+        </div>
+      </div>
+      <details><summary class="small"><b>Einwände im Gesprächsleitfaden</b> (eine Zeile pro Einwand: Einwand | Antwort – wird mit „Speichern“ übernommen)</summary><textarea id="tpl-obj" rows="5"></textarea></details>
+      <input type="file" id="tpl-file" accept="application/json,.json" hidden>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="tpl-export">Exportieren</button>
+        <button type="button" class="btn ghost" id="tpl-import">Importieren</button>
+        <button value="close" class="btn">Schließen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="undo-slot undo-float"></div>
+  <dialog id="lock-dlg">
+    <form class="dlg lock-box" id="lock-form">
+      <div class="lock-icon">🔒</div>
+      <h2>Lead-Update ist gesperrt</h2>
+      <p class="muted" id="lock-msg">Bitte PIN eingeben.</p>
+      <input id="lock-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN">
+      <div class="dlg-actions"><button type="button" class="btn ghost small" id="lock-forgot">PIN vergessen?</button><button type="submit" class="btn primary">Entsperren</button></div>
+    </form>
+  </dialog>
+  <dialog id="pin-dlg">
+    <form class="dlg lock-box" id="pin-form">
+      <h2>🔒 PIN festlegen</h2>
+      <p class="muted small">4 bis 12 Ziffern. Der Bericht fragt beim Öffnen und nach der eingestellten Zeit ohne Nutzung danach. Hinweis: Die PIN hält neugierige Blicke ab, verschlüsselt die Daten in Chrome aber nicht.</p>
+      <input id="pin-new" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Neue PIN">
+      <input id="pin-new2" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN wiederholen">
+      <div class="dlg-actions"><button type="button" class="btn ghost" id="pin-cancel">Abbrechen</button><button type="submit" class="btn primary">Speichern</button></div>
+    </form>
+  </dialog>
+  <div id="print-view" class="print-view"></div>
+
+  <script src="parse.js"></script>
+  <script src="features.js"></script>
+  <script src="plus.js"></script>
+  <script src="crm16.js"></script>
+  <script src="v17.js"></script>
+  <script src="gcal.js"></script>
+  <script src="report.js"></script>
+  <script src="mail.js"></script>
+  <script src="v2.js"></script>
+  <script src="v21.js"></script>
+  <script src="v22.js"></script>
+  <script src="v23.js"></script>
+</body>
+</html>

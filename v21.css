@@ -1,0 +1,48 @@
+/* Lead-Cockpit 2.1 – Anruf-Durchlauf */
+.dl-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+.dl-bar select { min-width: 220px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; padding: 0 10px; }
+.dl-name { display: inline-flex; gap: 6px; }
+.dl-name input { height: 36px; border-radius: 10px; border: 1px solid var(--line); padding: 0 10px; font: inherit; background: var(--card); color: var(--text); }
+.dl-tools { align-items: center; margin: 10px 0; }
+.dl-filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr .8fr; gap: 8px; margin: 12px 0 4px; }
+.dl-filters input, .dl-filters select { height: 38px; border-radius: 10px; border: 1px solid var(--line); padding: 0 10px; font: inherit; font-size: 14px; background: var(--card); color: var(--text); min-width: 0; }
+.chip.on { background: var(--text); color: var(--card); border-color: var(--text); }
+.dl-row { align-items: flex-start; }
+.dl-row.done { opacity: .62; }
+.dl-row .chips { margin-top: 6px; }
+.dl-n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--grey-soft); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.dl-pick { display: flex; align-items: center; padding-top: 4px; }
+.dl-pick input { width: 18px; height: 18px; }
+.dl-pick-list { max-height: 560px; overflow: auto; }
+.dl-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: var(--grey-soft); color: var(--text); white-space: nowrap; }
+.dl-tag.g { background: var(--green-soft, #e7f7ee); color: var(--green); }
+.dl-tag.r { background: var(--red-soft, #fdecec); color: var(--red); }
+.dl-tag.v { background: var(--violet-soft, #f1ebff); color: var(--violet, #6d4bd8); }
+.dl-call { margin: 10px 0; display: grid; gap: 8px; }
+.dl-call-list { font-size: 13px; color: var(--muted); }
+.dl-wa { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.dl-obj { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--card); }
+.dl-obj-head { display: flex; gap: 8px; }
+.dl-obj-head input { flex: 1; height: 36px; border-radius: 10px; border: 1px solid var(--line); padding: 0 10px; font: inherit; background: var(--card); color: var(--text); }
+.dl-obj-add { display: grid; gap: 6px; margin-top: 8px; }
+.dl-obj-add input, .dl-obj-add textarea { border-radius: 10px; border: 1px solid var(--line); padding: 8px 10px; font: inherit; background: var(--card); color: var(--text); }
+.dl-obj-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 260px; overflow: auto; display: grid; gap: 6px; }
+.dl-obj-list li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; display: grid; gap: 2px; font-size: 14px; }
+.dl-obj-list li:hover { border-color: var(--primary); }
+.dl-obj-list li.on { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.dl-obj-list li span { color: var(--muted); }
+.dl-tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+.dl-tbl th, .dl-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.dl-tbl th { color: var(--muted); font-weight: 600; }
+.dl-hours { display: flex; align-items: flex-end; gap: 4px; height: 100px; padding: 6px 0; }
+.dl-hours > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
+.dl-hours i { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; max-width: 26px; background: var(--primary-soft); border-radius: 5px 5px 2px 2px; min-height: 2px; overflow: hidden; }
+.dl-hours i b { display: block; background: var(--primary); }
+.dl-hours em { font-style: normal; font-weight: 700; color: var(--text); min-height: 14px; }
+.dl-prep { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; }
+.dl-prep ul { margin: 4px 0 8px; padding-left: 18px; }
+.dl-prep .dl-check { list-style: none; padding-left: 0; }
+.dl-set { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; }
+.dl-set h3 { margin: 6px 0; font-size: 15px; }
+.print-view .dl-prep { border: 0; padding: 0; }
+@media (max-width: 760px) { .dl-filters { grid-template-columns: 1fr 1fr; } }

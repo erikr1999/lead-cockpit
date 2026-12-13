@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Lead-Cockpit für PKV CRM",
+  "version": "2.3.0",
+  "description": "Lead-Cockpit: Tagesbericht, Anruf-Durchlauf, Pipeline, Aktion 2027, Vorlagen, Termine und Auswertung für dein CRM, mit E-Mail (Gmail, Outlook, Strato) und Verbindungen.",
+  "action": {
+    "default_title": "Lead-Cockpit öffnen",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "scripting",
+    "storage",
+    "alarms",
+    "notifications",
+    "identity",
+    "sidePanel",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://pkv-crm.foxwebpages.com/*",
+    "https://www.googleapis.com/*",
+    "https://gmail.googleapis.com/*",
+    "https://graph.microsoft.com/*"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvaWWiQJq1BDmQ/a/QhHkpkCXg36uWADaI78iYEbRJ1ZjKoySYYhQ4vLFvRSuSIWxOcLp0bS9eDmoS+wF0ENTW6FhTJBczP8azgXHSZGfMe3yy6WyrMHMf5iNiU1LvlbybhQjhtaMbfR9rrhbR8WXOLfrk3Z3kTqVFZCCqQ/PX+dcfBqVl54BNLN+sLQuE35AUfLunhCrjW2I6UIeUcZcx3ANeDscE+0vdbFvIUvoUMrxAd9FhW8zVFOw0E6mzrv7aMg/0Qp+pMo+vDKOxsYAg1uqaRd3I5dmovIm7r93XHby/8yRaExJr7XzIdTf4FDA1yGvZzRftzlaOzkIrhQNZwIDAQAB",
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "side_panel": {
+    "default_path": "side.html"
+  }
+}

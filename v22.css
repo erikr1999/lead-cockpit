@@ -1,0 +1,35 @@
+/* Lead-Cockpit 2.2 */
+body.no-dictation [data-dictate] { display: none !important; }
+.v22-call { display: grid; gap: 8px; margin: 6px 0 10px; }
+.v22-loss { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.v22-loss select { height: 34px; border-radius: 8px; border: 1px solid var(--line); padding: 0 8px; font: inherit; font-size: 13px; background: var(--card); color: var(--text); }
+.v22-script { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card); display: grid; gap: 8px; }
+.v22-script-t p { margin: 4px 0; font-size: 15px; line-height: 1.45; }
+.v22-script textarea { width: 100%; border-radius: 10px; border: 1px solid var(--line); padding: 8px 10px; font: inherit; font-size: 14px; background: var(--card); color: var(--text); margin: 6px 0; }
+.v22-blk.on { border-color: var(--primary); color: var(--primary); }
+.v22-blk.pause { border-color: var(--amber); background: var(--amber-soft); }
+.v22-late { color: var(--red); font-weight: 600; }
+.v22-bars { display: grid; gap: 6px; margin-bottom: 8px; }
+.v22-bars > div { display: grid; grid-template-columns: 150px 1fr 90px; gap: 8px; align-items: center; font-size: 13px; }
+.v22-bars i { height: 10px; background: var(--grey-soft); border-radius: 6px; overflow: hidden; }
+.v22-bars b { display: block; height: 100%; background: var(--red); border-radius: 6px; }
+.v22-bars em { font-style: normal; color: var(--muted); }
+.v22-goal { display: grid; gap: 10px; }
+.v22-goal input { max-width: 120px; }
+.v22-views { align-items: center; margin: 8px 0; }
+.v22-views input { height: 32px; border-radius: 8px; border: 1px solid var(--line); padding: 0 8px; font: inherit; font-size: 13px; background: var(--card); color: var(--text); width: 150px; }
+.v22-docs { display: grid; gap: 8px; margin-top: 10px; }
+.v22-doc { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.v22-doc img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+.v22-doc-ic { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; background: var(--grey-soft); border-radius: 8px; }
+.v22-doc .t { flex: 1; min-width: 0; display: grid; font-size: 13px; }
+.v22-doc .t a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v22-doc .t span { color: var(--muted); font-size: 12px; }
+.v22-addtask { display: flex; gap: 6px; margin-top: 8px; }
+.v22-addtask input { height: 34px; border-radius: 8px; border: 1px solid var(--line); padding: 0 8px; font: inherit; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
+.v22-addtask input:first-child { flex: 1; }
+.v22-exp { font-size: 12px; color: var(--green); font-weight: 600; padding: 0 4px 6px; }
+.v22-day { display: flex; gap: 8px; }
+.v22-confirm input { height: 32px; border-radius: 8px; border: 1px solid var(--line); padding: 0 8px; font: inherit; background: var(--card); color: var(--text); }
+.v2-head { gap: 12px; flex-wrap: wrap; }
+@media (max-width: 760px) { .v22-bars > div { grid-template-columns: 110px 1fr 70px; } }
